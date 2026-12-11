@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+    /* Pingos de chocolate: faixa de 16px + pingos arredondados (tile 160x64, sem emenda) */
+    /* Toldo: arcos rosa pendurados na borda do cabeçalho dos cards de evento (arco de 32x16px) */
+    .toldo {
+      height: 16px;
+      background-image: radial-gradient(circle at 50% 0, #FF65BD 15.5px, transparent 16px);
+      background-size: 32px 16px;
+      background-repeat: repeat-x;
+    }
+    .drip {
+      height: 64px;
+      background-repeat: repeat-x;
+      background-size: 160px 64px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 64'%3E%3Cg fill='%23924E05' stroke='%23924E05' stroke-width='16' stroke-linecap='round'%3E%3Cpath d='M0 8h160' stroke-linecap='butt'/%3E%3Cpath d='M24 8v40M72 8v24M120 8v48'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+/* =====================================================================
+   ANIMAÇÕES DE ROLAGEM  (animation-timeline: view())
+   ---------------------------------------------------------------------
+   Classes para usar no HTML:
+     anim-up / anim-left / anim-right / anim-zoom  -> o elemento anima ao entrar na tela
+     anim-children  -> anima cada filho direto, em cascata (um depois do outro)
+     reveal         -> entrada 3D (usada na chamada final)
+     anim-load      -> entrada ao carregar a página (hero), com atraso: [--i:1], [--i:2]...
+
+   Regras que fazem isso funcionar:
+   1. Sempre com "fill-mode: both": antes da animação o elemento já fica no estado
+      inicial (invisível) e, depois, no final. Sem isso ele "pisca".
+   2. Longhands (animation-name, animation-timeline...) em vez do atalho "animation":
+      no build, o minificador junta tudo no atalho e o navegador descarta a linha.
+   3. Anime elementos PEQUENOS (títulos, cards, itens), não seções inteiras: numa
+      seção muito alta a animação quase não aparece.
+   4. Não anime nada dentro de um container com overflow (hidden/auto): o view()
+      passa a acompanhar esse container e a animação trava.
+      Nas seções use overflow-clip, que corta do mesmo jeito sem esse efeito.
+   ===================================================================== */
+
+/* Evita rolagem horizontal quando algo desliza pela lateral */
+main { overflow-x: clip; }
+
+@keyframes anim-up    { from { opacity: 0; transform: translateY(40px); }  to { opacity: 1; transform: none; } }
+@keyframes anim-left  { from { opacity: 0; transform: translateX(-48px); } to { opacity: 1; transform: none; } }
+@keyframes anim-right { from { opacity: 0; transform: translateX(48px); }  to { opacity: 1; transform: none; } }
+@keyframes anim-zoom  { from { opacity: 0; transform: scale(.9); }         to { opacity: 1; transform: none; } }
+
+/* Entrada 3D da chamada final */
+@keyframes revelar {
+  from { opacity: 0; transform: perspective(1600px) rotateY(35deg) rotateX(35deg) scale(0.55); filter: blur(10px); }
+  60%  { opacity: 1; transform: perspective(1600px) rotateX(10deg) rotateY(-5deg) scale(0.85); filter: blur(2px); }
+  to   { opacity: 1; transform: perspective(1600px) rotateY(0deg) rotateX(0deg) scale(1); filter: blur(0); }
+}
+
+/* Hero: entrada ao carregar a página (não depende da rolagem) */
+@media (prefers-reduced-motion: no-preference) {
+  .anim-load {
+    animation: anim-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 120ms);
+  }
+}
+
+/* Animações ligadas à rolagem: só onde o navegador suporta e o usuário não pediu "menos movimento".
+   Em Firefox e Safari antigo, o conteúdo simplesmente aparece normalmente. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .anim-up, .anim-left, .anim-right, .anim-zoom, .anim-children > * {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      /* começa quando o elemento entra na tela e termina com ~55% dele visível; --i escalona em cascata */
+      animation-range: entry calc(var(--i, 0) * 2%) entry calc(70% + var(--i, 0) * 8%);
+    }
+    .anim-up, .anim-children > * { animation-name: anim-up; }
+    .anim-left  { animation-name: anim-left; }
+    .anim-right { animation-name: anim-right; }
+    .anim-zoom  { animation-name: anim-zoom; }
+
+    .anim-children > :nth-child(2) { --i: 1; }
+    .anim-children > :nth-child(3) { --i: 2; }
+    .anim-children > :nth-child(4) { --i: 3; }
+    .anim-children > :nth-child(5) { --i: 4; }
+    .anim-children > :nth-child(n+6) { --i: 5; }
+
+    .reveal {
+      animation-name: revelar;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 25% entry 50%;
+    }
+  }
+}

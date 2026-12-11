@@ -1,0 +1,95 @@
+---
+import { asset } from '../lib/asset';
+import { whatsappUrl, instagramUrl, telefoneUrl, emailUrl, DADOS } from '../lib/contato';
+---
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="relative overflow-hidden bg-choco text-white">
+    <!-- Brilhos rosa (decorativos) -->
+    <div class="pointer-events-none absolute -left-16 -top-16 h-64 w-64 rounded-full bg-rosa/40 blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -right-24 top-1/2 h-80 w-80 rounded-full bg-rosa/50 blur-3xl" aria-hidden="true"></div>
+
+    <div class="relative mx-auto max-w-6xl px-4 pb-8 pt-8 sm:px-8 lg:px-16">
+
+      <!-- Marca + redes sociais -->
+      <div class="flex items-center gap-4">
+        <!-- Troque pelo logo: <img loading="lazy" decoding="async" src="img/logo.png" alt="Sonho Encantado" class="h-16 w-16 rounded-full object-cover" /> -->
+        <span class="h-16 w-16 shrink-0 rounded-full bg-white" aria-hidden="true"></span>
+        <div>
+          <p class="font-display text-xl font-bold italic leading-8">Sonho Encantado</p>
+          <p class="text-xs font-semibold leading-4 text-rosa">Confeitaria Artesanal</p>
+        </div>
+      </div>
+
+      <ul class="mt-4 flex gap-4">
+        <li><a href={whatsappUrl()} target="_blank" rel="noopener" aria-label="WhatsApp" class="group flex h-10 w-10 items-center justify-center rounded-full border border-rosa text-rosa transition hover:bg-rosa">
+          <img loading="lazy" decoding="async" src={asset("imgs/icons/icon-whatsapp-pink.svg")} alt="Ícone do WhatsApp" class="h-5 w-5 group-hover:hidden" />
+          <img loading="lazy" decoding="async" src={asset("imgs/icons/icon-whatsapp-white.svg")} alt="Ícone do WhatsApp Branco" class="h-5 w-5 hidden group-hover:block" /> 
+          </a>
+        </li>
+
+      <li>
+        <a href={instagramUrl} target="_blank" rel="noopener" aria-label="Instagram" class="group flex h-10 w-10 items-center justify-center rounded-full border border-rosa text-rosa transition hover:bg-rosa">
+          <img loading="lazy" decoding="async" src={asset("imgs/icons/icon-instagram-pink.svg")} alt="Ícone do Instagram" class="h-5 w-5 group-hover:hidden" />
+          <img loading="lazy" decoding="async" src={asset("imgs/icons/icon-instagram-white.svg")} alt="Ícone do Instagram Branco" class="h-5 w-5 hidden group-hover:block" />
+        </a>
+      </li>
+
+      </ul>
+      <div class="mt-4 h-px w-48 bg-rosa"></div>
+
+      <!-- Colunas -->
+      <div class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <nav aria-labelledby="footer-nav">
+          <h2 id="footer-nav" class="text-sm font-semibold uppercase leading-6 text-rosa">Navegação</h2>
+          <ul class="mt-2">
+            <li><a href="#inicio" class="block py-1 text-sm leading-6 text-white transition hover:text-rosa">Início</a></li>
+            <li><a href="#quem-somos" class="block py-1 text-sm leading-6 text-white transition hover:text-rosa ">Quem somos</a></li>
+            <li><a href="#o-que-voce-encontrara" class="block py-1 text-sm leading-6 text-white transition hover:text-rosa">O que você encontrará</a></li>
+            <li><a href="#catalogo" class="block py-1 text-sm leading-6 text-white transition hover:text-rosa">Catálogo</a></li>
+            <li><a href="#pedido" class="block py-1 text-sm leading-6 text-white transition hover:text-rosa">Pedido</a></li>
+            <li><a href="#depoimentos" class="block py-1 text-sm leading-6 text-white transition hover:text-rosa">Depoimentos</a></li>
+            <li><a href="#eventos" class="block py-1 text-sm leading-6 text-white transition hover:text-rosa">Eventos</a></li>
+            <li><a href="#faq" class="block py-1 text-sm leading-6 text-white transition hover:text-rosa">FAQ</a></li>
+            <li><a href="#localizacao" class="block py-1 text-sm leading-6 text-white transition hover:text-rosa">Localização</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="footer-menu">
+          <h2 id="footer-menu" class="text-sm font-semibold uppercase leading-6 text-rosa">Menu</h2>
+          <ul class="mt-2">
+            <li><a href="#catalogo" class="block py-1 text-sm leading-6 text-white transition hover:text-rosa">Bolos personalizados</a></li>
+            <li><a href="#catalogo" class="block py-1 text-sm leading-6 text-white transition hover:text-rosa">Bolos de aniversário</a></li>
+            <li><a href="#catalogo" class="block py-1 text-sm leading-6 text-white transition hover:text-rosa">Bento cake</a></li>
+            <li><a href="#catalogo" class="block py-1 text-sm leading-6 text-white transition hover:text-rosa">Bolo no copo</a></li>
+            <li><a href="#catalogo" class="block py-1 text-sm leading-6 text-white transition hover:text-rosa">Bolos caseiros</a></li>
+            <li><a href="#catalogo" class="block py-1 text-sm leading-6 text-white transition hover:text-rosa">Tarteletes</a></li>
+            <li><a href="#catalogo" class="block py-1 text-sm leading-6 text-white transition hover:text-rosa">Cheesecakes</a></li>
+            <li><a href="#catalogo" class="block py-1 text-sm leading-6 text-white transition hover:text-rosa">Doces</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="text-sm font-semibold uppercase leading-6 text-rosa">Formas de contato</h2>
+          <ul class="mt-2">
+            <li><a href={telefoneUrl} class="block py-1 text-sm leading-6 text-white transition hover:text-rosa">{DADOS.telefone}</a></li>
+            <li><a href={emailUrl} class="block py-1 text-sm leading-6 text-white transition hover:text-rosa">{DADOS.email}</a></li>
+            <li><a href={instagramUrl} target="_blank" rel="noopener" class="block py-1 text-sm leading-6 text-white transition hover:text-rosa">@{DADOS.instagramUsuario}</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-sm font-semibold uppercase leading-6 text-rosa">Loja</h2>
+          <dl class="mt-2 space-y-4 text-sm leading-6">
+            <div><dt>Segunda a Sexta</dt><dd>09:00-19:00</dd></div>
+            <div><dt>Sábado</dt><dd>09:00-17:00</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <!-- Direitos -->
+      <div class="mt-8 border-t border-rosa pt-4">
+        <p class="text-xs leading-4 text-white/90">© 2026 Sonho Encantado. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>

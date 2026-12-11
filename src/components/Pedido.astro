@@ -1,0 +1,77 @@
+---
+import { asset } from '../lib/asset';
+---
+
+    <!-- ================= SEÇÃO 4: PEDIDO ================= -->
+    <section id="pedido" class="relative scroll-mt-20 overflow-clip py-16">
+      <!-- Blur #EEC9A8 no topo e na base (decorativo) -->
+      <div class="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-areia blur-3xl sm:h-80 sm:w-80" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-areia blur-3xl sm:h-80 sm:w-80" aria-hidden="true"></div>
+
+      <div class="relative mx-auto max-w-xl px-4 sm:px-8">
+        <!-- Cabeçalho -->
+        <div class="anim-up relative text-center">
+          <h2 class="font-display text-4xl font-bold italic leading-10 text-choco">Pedido</h2>
+
+          <!-- Ornamento -->
+          <img loading="lazy" decoding="async" src={asset("imgs/decoracao/brilho-divisoria.webp")} class="mx-auto my-2 h-2 w-15 sm:h-3 sm:w-23" aria-hidden="true" />
+
+          <p class="mt-6 text-2xl font-medium leading-8">Seu bolo personalizado<br />em <span class="text-rosa">poucos passos</span></p>
+
+          <!-- Fadinha (troque pela imagem) -->
+          <img loading="lazy" decoding="async" src={asset("imgs/decoracao/fada_em_pe.webp")} alt="" aria-hidden="true"
+               class="pointer-events-none absolute -right-2 top-full mt-4 h-16 w-16 object-contain sm:right-0" />
+        </div>
+
+        <!-- Linha do tempo -->
+        <ol class="anim-children mt-16">
+          <!-- Passo 1 -->
+          <li class="group relative flex gap-4 pb-8 before:absolute before:bottom-0 before:left-12 before:top-24 before:w-0.5 before:-translate-x-1/2 before:bg-choco last:pb-0 last:before:hidden">
+            <div class="flex h-24 w-24 shrink-0 items-center justify-center rounded-full border-2 border-choco bg-gradient-to-b from-creme via-creme to-choco/40 text-rosa">
+              <img loading="lazy" decoding="async" src={asset("imgs/icons/lamp.svg")} alt="Lâmpada" class="h-15 w-15" />
+            </div>
+            <div class="flex-1 border-b border-choco pb-6 group-last:border-b-0 group-last:pb-0">
+              <p class="text-xs leading-4 text-choco">01 - Inspiração do cliente</p>
+              <h3 class="text-xl font-medium leading-8 text-rosa sm:text-2xl">Conte sua ideia</h3>
+              <p class="mt-1 text-sm leading-6">Entre em contato pelo WhatsApp e explique o que você está imaginando.</p>
+            </div>
+          </li>
+
+          <!-- Passo 2 -->
+          <li class="group relative flex gap-4 pb-8 before:absolute before:bottom-0 before:left-12 before:top-24 before:w-0.5 before:-translate-x-1/2 before:bg-choco last:pb-0 last:before:hidden">
+            <div class="flex h-24 w-24 shrink-0 items-center justify-center rounded-full border-2 border-choco bg-gradient-to-b from-creme via-creme to-choco/40 text-rosa">
+              <img loading="lazy" decoding="async" src={asset("imgs/icons/clipboard.svg")} alt="Escolha" class="h-15 w-15" />
+            </div>
+            <div class="flex-1 border-b border-choco pb-6 group-last:border-b-0 group-last:pb-0">
+              <p class="text-xs leading-4 text-choco">02 - Escolha do cliente</p>
+              <h3 class="text-xl font-medium leading-8 text-rosa sm:text-2xl">Escolha os detalhes</h3>
+              <p class="mt-1 text-sm leading-6">Defina sabores, tamanho, tema e detalhes da decoração.</p>
+            </div>
+          </li>
+
+          <!-- Passo 3 -->
+          <li class="group relative flex gap-4 pb-8 before:absolute before:bottom-0 before:left-12 before:top-24 before:w-0.5 before:-translate-x-1/2 before:bg-choco last:pb-0 last:before:hidden">
+            <div class="flex h-24 w-24 shrink-0 items-center justify-center rounded-full border-2 border-choco bg-gradient-to-b from-creme via-creme to-choco/40 text-rosa">
+              <img loading="lazy" decoding="async" src={asset("imgs/icons/cake.svg")} alt="Bolo" class="h-15 w-15" />
+            </div>
+            <div class="flex-1 border-b border-choco pb-6 group-last:border-b-0 group-last:pb-0">
+              <p class="text-xs leading-4 text-choco">03 - Personalização única</p>
+              <h3 class="text-xl font-medium leading-8 text-rosa sm:text-2xl">Personalizamos pra você</h3>
+              <p class="mt-1 text-sm leading-6">A ideia é transformada em um projeto pensado especialmente para o seu evento.</p>
+            </div>
+          </li>
+
+          <!-- Passo 4 -->
+          <li class="group relative flex gap-4 pb-8 before:absolute before:bottom-0 before:left-12 before:top-24 before:w-0.5 before:-translate-x-1/2 before:bg-choco last:pb-0 last:before:hidden">
+            <div class="flex h-24 w-24 shrink-0 items-center justify-center rounded-full border-2 border-choco bg-gradient-to-b from-creme via-creme to-choco/40 text-rosa">
+              <img loading="lazy" decoding="async" src={asset("imgs/icons/file-check.svg")} alt="Fazer pedido" class="h-15 w-15" />
+            </div>
+            <div class="flex-1 pb-0">
+              <p class="text-xs leading-4 text-choco">04 - Pedido completo</p>
+              <h3 class="text-xl font-medium leading-8 text-rosa sm:text-2xl">Faça seu pedido</h3>
+              <p class="mt-1 text-sm leading-6">Combine os detalhes e receba todas as orientações para finalizar sua encomenda.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>

@@ -1,0 +1,117 @@
+---
+import { asset } from '../lib/asset';
+import { whatsappUrl } from '../lib/contato';
+---
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="sticky top-0 z-40 bg-creme/95 backdrop-blur shadow-[0_25px_35px_-15px_rgba(230,218,225,0.90)]">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6" aria-label="Principal">
+      <a href="#inicio" class="flex items-center gap-4">
+        <!-- Troque pelo logo: <img src="img/logo.png" alt="Sonho Encantado" class="h-12 w-12 rounded-full object-cover" /> -->
+        <span class="h-12 w-12 shrink-0 rounded-full bg-neutral-600" aria-hidden="true"></span>
+        <span class="text-xs font-medium leading-4">Sonho<br />Encantado</span>
+      </a>
+
+      <ul class="hidden items-center gap-6 text-sm leading-6 lg:flex">
+        <li><a class="transition hover:text-choco" href="#inicio">Início</a></li>
+        <li><a class="transition hover:text-choco" href="#quem-somos">Quem somos</a></li>
+        <li><a class="transition hover:text-choco" href="#catalogo">Catálogo</a></li>
+        <li><a class="transition hover:text-choco" href="#depoimentos">Depoimentos</a></li>
+        <li><a class="transition hover:text-choco" href="#faq">FAQ</a></li>
+        <li><a class="transition hover:text-choco" href="#localizacao">Localização</a></li>
+      </ul>
+
+      <div class="flex items-center gap-4">
+        <a href={whatsappUrl()} target="_blank" rel="noopener"
+           class="hidden h-12 items-center rounded-full bg-rosa px-6 text-sm font-semibold text-white transition hover:bg-rosa/70 lg:inline-flex">
+          Faça seu pedido pelo Whatsapp
+        </a>
+
+        <button id="menu-open" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-mobile"
+                class="rounded-md p-2 text-choco focus-visible:outline focus-visible:outline-2 focus-visible:outline-choco lg:hidden">
+          <svg class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ================= MENU MOBILE (drawer) ================= -->
+  <div id="menu-overlay" class="invisible fixed inset-0 z-40 bg-black/40 opacity-0 transition-opacity duration-300 lg:hidden" aria-hidden="true"></div>
+
+  <aside id="menu-mobile" aria-label="Menu de navegação" aria-hidden="true" inert
+         class="invisible fixed inset-y-0 right-0 z-50 w-3/4 max-w-xs translate-x-full bg-creme px-8 py-6 shadow-xl transition-transform duration-300 ease-out lg:hidden">
+    <button id="menu-close" type="button" aria-label="Fechar menu"
+            class="ml-auto block rounded-md p-2 text-choco focus-visible:outline focus-visible:outline-2 focus-visible:outline-choco">
+      <svg class="h-10 w-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </button>
+
+    <ul class="mt-8 space-y-6 text-base font-medium leading-6">
+      <li><a data-menu-link class="block transition hover:text-choco" href="#inicio">Início</a></li>
+      <li><a data-menu-link class="block transition hover:text-choco" href="#quem-somos">Quem somos</a></li>
+      <li><a data-menu-link class="block transition hover:text-choco" href="#o-que-voce-encontrara">O que você encontrará</a></li>
+      <li><a data-menu-link class="block transition hover:text-choco" href="#catalogo">Catálogo</a></li>
+      <li><a data-menu-link class="block transition hover:text-choco" href="#pedido">Pedido</a></li>
+      <li><a data-menu-link class="block transition hover:text-choco" href="#depoimentos">Depoimentos</a></li>
+      <li><a data-menu-link class="block transition hover:text-choco" href="#eventos">Eventos</a></li>
+      <li><a data-menu-link class="block transition hover:text-choco" href="#faq">FAQ</a></li>
+      <li><a data-menu-link class="block transition hover:text-choco" href="#localizacao">Localização</a></li>
+    </ul>
+
+    <a href={whatsappUrl()} target="_blank" rel="noopener"
+       class="mt-8 flex items-center gap-4 rounded-full bg-rosa px-4 py-4 text-sm font-semibold leading-5 text-white transition hover:bg-rosa/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rosa">
+      <img src={asset("imgs/icons/icon-whatsapp-white.svg")} alt="Ícone do Whatsapp" class="h-8 w-8" />
+      <span>Faça seu pedido pelo Whatsapp</span>
+    </a>
+  </aside>
+
+<!-- JavaScript: Menu Mobile (o Astro empacota e otimiza este script) -->
+<script>
+    (() => {
+      const openBtn = document.getElementById('menu-open');
+      const closeBtn = document.getElementById('menu-close');
+      const menu = document.getElementById('menu-mobile');
+      const overlay = document.getElementById('menu-overlay');
+      const links = document.querySelectorAll('[data-menu-link]');
+
+      const openMenu = () => {
+        menu.classList.remove('invisible', 'translate-x-full');
+        overlay.classList.remove('invisible', 'opacity-0');
+        menu.removeAttribute('inert');
+        menu.setAttribute('aria-hidden', 'false');
+        openBtn.setAttribute('aria-expanded', 'true');
+        document.body.classList.add('overflow-hidden');
+        closeBtn.focus();
+      };
+
+      const closeMenu = () => {
+        menu.classList.add('translate-x-full');
+        overlay.classList.add('opacity-0');
+        menu.setAttribute('inert', '');
+        menu.setAttribute('aria-hidden', 'true');
+        openBtn.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('overflow-hidden');
+        setTimeout(() => {
+          if (menu.classList.contains('translate-x-full')) {
+            menu.classList.add('invisible');
+            overlay.classList.add('invisible');
+          }
+        }, 300);
+        openBtn.focus();
+      };
+
+      openBtn.addEventListener('click', openMenu);
+      closeBtn.addEventListener('click', closeMenu);
+      overlay.addEventListener('click', closeMenu);
+      links.forEach((link) => link.addEventListener('click', closeMenu));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && openBtn.getAttribute('aria-expanded') === 'true') closeMenu();
+      });
+      window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+        if (e.matches && openBtn.getAttribute('aria-expanded') === 'true') closeMenu();
+      });
+    })();
+  </script>

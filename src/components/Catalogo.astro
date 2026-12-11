@@ -1,0 +1,182 @@
+---
+import { asset } from '../lib/asset';
+import { whatsappUrl, instagramUrl } from '../lib/contato';
+---
+
+    <!-- ================= SEÇÃO: CATÁLOGO ================= -->
+    <section id="catalogo" class="relative scroll-mt-20 overflow-clip py-16">
+      <!-- Manchas de fundo (decorativas) -->
+      <div class="pointer-events-none absolute -left-16 top-24 h-64 w-64 rounded-full bg-bege blur-3xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -right-16 top-1/2 h-64 w-64 rounded-full bg-bege blur-3xl" aria-hidden="true"></div>
+
+      <div class="relative mx-auto max-w-6xl px-4 sm:px-8 lg:px-16">
+        <h2 class="anim-up text-center font-display text-3xl font-bold italic leading-10 text-choco sm:text-4xl">Catálogo</h2>
+
+        <!--
+          Carrossel: mobile = "páginas" de 4 cards (2x2) + página final de contato.
+          Desktop (lg) = as páginas viram "display: contents" e os cards ficam
+          numa única fileira horizontal com rolagem pelas setas.
+        -->
+        <div id="catalogo-track" role="region" aria-label="Catálogo de produtos" tabindex="0"
+             class="anim-up mt-8 flex snap-x snap-mandatory overflow-x-auto scroll-smooth pt-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-choco lg:mt-16 lg:gap-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+
+          <!-- Página 1 -->
+          <ul role="list" class="grid w-full shrink-0 snap-start grid-cols-2 gap-x-4 gap-y-6 lg:contents">
+            <li class="flex h-full flex-col rounded-2xl border border-choco p-2 text-center lg:h-80 lg:w-[calc((100%-72px)/4)] lg:shrink-0 lg:snap-start lg:p-4 shadow-md transition duration-500 ease-out hover:-translate-y-3 hover:shadow-lg">
+              <img loading="lazy" decoding="async" src={asset("imgs/produtos/bolo_decorado.webp")} alt="Bolo personalizado" class="h-32 w-full rounded-2xl object-cover lg:h-32" />
+              <h3 class="mt-2 text-sm font-semibold leading-6">Bolos personalizados</h3>
+              <p class="mt-1 mb-3 text-xs leading-4">Decorações pensadas de acordo com o tema e o gosto de cada cliente.</p>
+              <button onclick="abrirWhatsapp('Bolo personalizado')" id="catalogo-bolo-personalizado" class="mx-auto inline-flex mt-auto h-9 w-fit items-center justify-center rounded-full bg-rosa px-8 text-sm font-semibold text-white transition cursor-pointer hover:bg-rosa/70">Pedir</button>
+            </li>
+            <li class="flex h-full flex-col rounded-2xl border border-choco p-2 text-center lg:h-80 lg:w-[calc((100%-72px)/4)] lg:shrink-0 lg:snap-start lg:p-4 shadow-md transition duration-500 ease-out hover:-translate-y-3 hover:shadow-lg">
+              <img loading="lazy" decoding="async" src={asset("imgs/produtos/bolo_aniversario.webp")} alt="Bolo de aniversário" class="h-32 w-full rounded-2xl object-cover lg:h-32" />
+              <h3 class="mt-2 text-sm font-semibold leading-6">Bolos de aniversário</h3>
+              <p class="mt-1 mb-3 text-xs leading-4">Bolos especiais para celebrar aniversários e momentos importantes.</p>
+              <button onclick="abrirWhatsapp('Bolo de aniversário')" id="catalogo-bolo-aniversario" class="mx-auto inline-flex mt-auto h-9 w-fit items-center justify-center rounded-full bg-rosa px-8 text-sm font-semibold text-white transition cursor-pointer hover:bg-rosa/70">Pedir</button>
+            </li>
+            <!-- Laço decorativo (só mobile) -->
+            <li class="col-span-2 flex justify-center lg:hidden" aria-hidden="true">
+              <svg class="h-4 w-45 text-rosa/60" viewBox="0 0 200 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 16c6-10 12 10 18 0s12 10 18 0 12 10 18 0 12 10 18 0" />
+                <path d="M198 16c-6-10-12 10-18 0s-12 10-18 0-12 10-18 0-12 10-18 0" />
+                <path class="text-rosa" d="M100 16c-8-12-20-8-18 0s10 8 18 0c8-12 20-8 18 0s-10 8-18 0zM100 16l-6 12M100 16l6 12" />
+              </svg>
+            </li>
+            <li class="flex h-full flex-col rounded-2xl border border-choco p-2 text-center lg:h-80 lg:w-[calc((100%-72px)/4)] lg:shrink-0 lg:snap-start lg:p-4 shadow-md transition duration-500 ease-out hover:-translate-y-3 hover:shadow-lg">
+              <img loading="lazy" decoding="async" src={asset("imgs/produtos/bento_cake.webp")} alt="Bento cake" class="h-32 w-full rounded-2xl object-cover lg:h-32" />
+              <h3 class="mt-2 text-sm font-semibold leading-6">Bento Cake</h3>
+              <p class="mt-1 mb-3 text-xs leading-4">Uma opção charmosa e personalizada para comemorações menores ou presentes.</p>
+              <button onclick="abrirWhatsapp('Bento cake')" id="catalogo-bento-cake" class="mx-auto inline-flex mt-auto h-9 w-fit items-center justify-center rounded-full bg-rosa px-8 text-sm font-semibold text-white transition cursor-pointer hover:bg-rosa/70">Pedir</button>
+            </li>
+            <li class="flex h-full flex-col rounded-2xl border border-choco p-2 text-center lg:h-80 lg:w-[calc((100%-72px)/4)] lg:shrink-0 lg:snap-start lg:p-4 shadow-md transition duration-500 ease-out hover:-translate-y-3 hover:shadow-lg">
+              <img loading="lazy" decoding="async" src={asset("imgs/produtos/bolo_copo.webp")} alt="Bolo no copo" class="h-32 w-full rounded-2xl object-cover lg:h-32" />
+              <h3 class="mt-2 text-sm font-semibold leading-6">Bolo no Copo</h3>
+              <p class="mt-1 mb-3 text-xs leading-4">Prático, delicioso e perfeito para matar aquela vontade de doce.</p>
+              <button onclick="abrirWhatsapp('Bolo no copo')" id="catalogo-bolo-copo" class="mx-auto inline-flex mt-auto h-9 w-fit items-center justify-center rounded-full bg-rosa px-8 text-sm font-semibold text-white transition cursor-pointer hover:bg-rosa/70">Pedir</button>
+            </li>
+            </ul>
+
+          <!-- Página 2 -->
+          <ul role="list" class="grid w-full shrink-0 snap-start grid-cols-2 gap-x-4 gap-y-6 lg:contents">
+            <li class="flex h-full flex-col rounded-2xl border border-choco p-2 text-center lg:h-80 lg:w-[calc((100%-72px)/4)] lg:shrink-0 lg:snap-start lg:p-4 shadow-md transition duration-500 ease-out hover:-translate-y-3 hover:shadow-lg">
+              <img loading="lazy" decoding="async" src={asset("imgs/produtos/bolo_caseiro.webp")} alt="Bolo caseiro" class="h-38 w-full rounded-2xl object-cover lg:h-32" />
+              <h3 class="mt-2 text-sm font-semibold leading-6">Bolos caseiros</h3>
+              <p class="mt-1 mb-3 text-xs leading-4">Aquele sabor aconchegante para acompanhar qualquer momento.</p>
+              <button onclick="abrirWhatsapp('Bolo caseiro')" id="catalogo-bolo-caseiro" class="mx-auto inline-flex mt-auto h-9 w-fit items-center justify-center rounded-full bg-rosa px-8 text-sm font-semibold text-white transition cursor-pointer hover:bg-rosa/70">Pedir</button>
+            </li>
+            <li class="flex h-full flex-col rounded-2xl border border-choco p-2 text-center lg:h-80 lg:w-[calc((100%-72px)/4)] lg:shrink-0 lg:snap-start lg:p-4 shadow-md transition duration-500 ease-out hover:-translate-y-3 hover:shadow-lg">
+              <img loading="lazy" decoding="async" src={asset("imgs/produtos/tarteletes.webp")} alt="Tarteletes" class="h-38 w-full rounded-2xl object-cover lg:h-32" />
+              <h3 class="mt-2 text-sm font-semibold leading-6">Tarteletes</h3>
+              <p class="mt-1 mb-3 text-xs leading-4">Uma opção especial para quem gosta de sobremesas delicadas.</p>
+              <button onclick="abrirWhatsapp('Tarteletes')" id="catalogo-tarteletes" class="mx-auto inline-flex mt-auto h-9 w-fit items-center justify-center rounded-full bg-rosa px-8 text-sm font-semibold text-white transition cursor-pointer hover:bg-rosa/70">Pedir</button>
+            </li>
+            <li class="col-span-2 flex justify-center lg:hidden" aria-hidden="true">
+              <svg class="h-4 w-45 text-rosa/60" viewBox="0 0 200 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 16c6-10 12 10 18 0s12 10 18 0 12 10 18 0 12 10 18 0" />
+                <path d="M198 16c-6-10-12 10-18 0s-12 10-18 0-12 10-18 0-12 10-18 0" />
+                <path class="text-rosa" d="M100 16c-8-12-20-8-18 0s10 8 18 0c8-12 20-8 18 0s-10 8-18 0zM100 16l-6 12M100 16l6 12" />
+              </svg>
+            </li>
+            <li class="flex h-full flex-col rounded-2xl border border-choco p-2 text-center lg:h-80 lg:w-[calc((100%-72px)/4)] lg:shrink-0 lg:snap-start lg:p-4 shadow-md transition duration-500 ease-out hover:-translate-y-3 hover:shadow-lg">
+              <img loading="lazy" decoding="async" src={asset("imgs/produtos/cheescake.webp")} alt="Cheesecake" class="h-38 w-full rounded-2xl object-cover lg:h-32" />
+              <h3 class="mt-2 text-sm font-semibold leading-6">Cheesecakes</h3>
+              <p class="mt-1 mb-3 text-xs leading-4">Para quem procura uma sobremesa diferente e saborosa.</p>
+              <button onclick="abrirWhatsapp('Cheesecake')" id="catalogo-cheesecake" class="mx-auto inline-flex mt-auto h-9 w-fit items-center justify-center rounded-full bg-rosa px-8 text-sm font-semibold text-white transition cursor-pointer hover:bg-rosa/70">Pedir</button>
+            </li>
+            <li class="flex h-full flex-col rounded-2xl border border-choco p-2 text-center lg:h-80 lg:w-[calc((100%-72px)/4)] lg:shrink-0 lg:snap-start lg:p-4 shadow-md transition duration-500 ease-out hover:-translate-y-3 hover:shadow-lg">
+              <img loading="lazy" decoding="async" src={asset("imgs/produtos/doces.webp")} alt="Doces" class="h-38 w-full rounded-2xl object-cover lg:h-32" />
+              <h3 class="mt-2 text-sm font-semibold leading-6">Doces</h3>
+              <p class="mt-1 mb-3 text-xs leading-4">Uma variedade de doces para complementar sua festa ou simplesmente adoçar o dia.</p>
+              <button onclick="abrirWhatsapp('Doce')" id="catalogo-doces" class="mx-auto inline-flex mt-auto h-9 w-fit items-center justify-center rounded-full bg-rosa px-8 text-sm font-semibold text-white transition cursor-pointer hover:bg-rosa/70">Pedir</button>
+            </li>
+          </ul>
+
+          <!-- Página 3 (só mobile): contato -->
+          <div class="flex w-full shrink-0 snap-start flex-col items-center justify-center text-center lg:hidden">
+            <h3 class="text-xl font-medium leading-8 text-choco">Quer descobrir mais sabores?</h3>
+            <p class="mt-6 text-base leading-6">Confira nossas novidades nas <span class="font-semibold text-rosa">redes sociais</span> ou <span class="font-semibold text-rosa">fale diretamente</span> conosco para conhecer todas as opções.</p>
+            <div class="mt-8 flex w-full max-w-xs items-center justify-around rounded-3xl border border-choco py-8 text-choco">
+              <a href={instagramUrl} target="_blank" rel="noopener" aria-label="Instagram">
+                <img src="imgs/icons/icon-instagram-choco.svg" class="h-10 w-10">
+              </a>
+              <a href={whatsappUrl()} target="_blank" rel="noopener" aria-label="WhatsApp">
+                <img src="imgs/icons/icon-whatsapp-choco.svg" class="h-10 w-10">
+              </a>
+            </div>
+            <!-- Fadinha (troque pela imagem) -->
+            <img loading="lazy" decoding="async" src={asset("imgs/decoracao/variacao-fada-inclinada.webp")} alt="" aria-hidden="true" class="mt-8 h-32 w-32 object-contain" />
+          </div>
+        </div>
+
+        <!-- Controles: setas + Fazer pedido -->
+        <div class="anim-up mt-8 flex items-center justify-between gap-4">
+          <button id="catalogo-prev" type="button" aria-label="Ver cards anteriores" disabled
+                  class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-rosa text-white transition hover:brightness-95 disabled:invisible lg:h-12 lg:w-12">
+            <img src="imgs/icons/seta-esquerda.svg" class="h-10 w-10 lg:h-8 lg:w-8">
+          </button>
+          <a onclick="abrirWhatsapp('Pedido personalizado')" id="catalogo-pedido" href="#pedido"
+             class="inline-flex h-12 items-center rounded-full bg-rosa px-8 text-sm font-semibold text-white transition hover:bg-rosa/70">Fazer pedido personalizado</a>
+          <button id="catalogo-next" type="button" aria-label="Ver mais cards"
+                  class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-rosa text-white transition hover:brightness-95 disabled:invisible lg:h-12 lg:w-12">
+                  <img src="imgs/icons/seta-direita.svg" class="h-10 w-10 lg:h-8 lg:w-8">
+          </button>
+        </div>
+
+        <!-- Contato (só desktop) -->
+        <div class="anim-up mx-auto mt-16 hidden max-w-xl text-center lg:block">
+          <h3 class="text-xl font-medium leading-8 text-choco">Quer descobrir mais sabores?</h3>
+          <p class="mt-4 text-base leading-6">Confira nossas novidades nas <span class="font-semibold text-rosa">redes sociais</span> ou <span class="font-semibold text-rosa">fale diretamente</span> conosco para conhecer todas as opções.</p>
+          <div class="mx-auto mt-8 flex max-w-xs items-center justify-around rounded-3xl border border-choco py-6 text-choco">
+            <a href={instagramUrl} target="_blank" rel="noopener" aria-label="Instagram">
+              <img src="imgs/icons/icon-instagram-choco.svg" class="h-10 w-10">
+            </a>
+            <a href={whatsappUrl()} target="_blank" rel="noopener" aria-label="WhatsApp">
+              <img src="imgs/icons/icon-whatsapp-choco.svg" class="h-10 w-10">
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<!-- JavaScript: Carrossel Do Catálogo (o Astro empacota e otimiza este script) -->
+<script>
+    (() => {
+      const track = document.getElementById('catalogo-track');
+      const prev = document.getElementById('catalogo-prev');
+      const next = document.getElementById('catalogo-next');
+      const pedido = document.getElementById('catalogo-pedido');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      // Mostra/esconde as setas conforme a posição da rolagem
+      const update = () => {
+        const max = track.scrollWidth - track.clientWidth;
+        prev.disabled = track.scrollLeft <= 4;
+        next.disabled = track.scrollLeft >= max - 4;
+        // No celular, na última página (contato) o botão "Fazer pedido" some
+        pedido.classList.toggle('max-lg:invisible', next.disabled && max > 4);
+      };
+
+      // Avança/volta uma "página" (largura visível do carrossel)
+      const go = (dir) =>
+        track.scrollBy({ left: dir * track.clientWidth, behavior: reduce.matches ? 'auto' : 'smooth' });
+
+      prev.addEventListener('click', () => go(-1));
+      next.addEventListener('click', () => go(1));
+
+      let ticking = false;
+      track.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => { update(); ticking = false; });
+      }, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+
+    window.abrirWhatsapp = function(produto){
+      let telefone = "5511999999999";
+      let mensagem = `Olá! Vi o catálogo da Sonho Encantado e gostaria de encomendar um ${produto}. Poderia me passar as opções disponíveis?`;
+      let link = `https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}`;
+      window.open(link, "_blank");
+    }
+  </script>

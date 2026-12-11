@@ -1,0 +1,22 @@
+---
+import { asset } from '../lib/asset';
+import { whatsappUrl } from '../lib/contato';
+---
+
+    <!-- Chamada para o pedido (fundo diagonal #924E05 / #F9A6CD) -->
+    <section aria-labelledby="cta-titulo" class="lg:px-8 lg:py-16 reveal">
+      <div class="mx-auto bg-[linear-gradient(to_top_right,#924E05_50%,#F9A6CD_50%)] px-4 py-8 lg:max-w-3xl lg:overflow-hidden lg:rounded-3xl lg:px-24 lg:py-16">
+        <h2 id="cta-titulo" class="flex items-start gap-2 text-base font-semibold leading-6 text-choco sm:text-xl sm:leading-8">
+          <span><span class="text-rosa">Seu mo</span>mento merece um toque especial</span>
+          <img src="imgs/decoracao/brilho-simples-choco.webp" class="h-6 w-6 shrink-0 sm:h-8 sm:w-8" aria-hidden="true">
+        </h2>
+        <!-- Sombra leve no texto branco para ler bem sobre a parte rosa -->
+        <p class="mt-6 max-w-xs text-base leading-6 text-white [text-shadow:0_1px_3px_rgba(146,78,5,.6)] sm:max-w-md sm:text-lg sm:leading-7">
+          Seja para um aniversário, uma comemoração ou simplesmente para adoçar o seu dia, a Sonho Encantado tem uma opção para você.
+        </p>
+        <a href={whatsappUrl("Olá! Quero fazer meu pedido")} target="_blank" rel="noopener"
+           class="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-rosa px-8 text-base font-medium text-white transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+          Quero fazer meu pedido <img loading="lazy" decoding="async" src={asset("imgs/icons/icon-whatsapp-white.svg")} alt="" aria-hidden="true" class="h-6 w-6 shrink-0 object-contain" />
+        </a>
+      </div>
+    </section>

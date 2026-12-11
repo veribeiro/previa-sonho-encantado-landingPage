@@ -1,0 +1,168 @@
+---
+import { asset } from '../lib/asset';
+import { whatsappUrl, instagramUrl } from '../lib/contato';
+---
+
+    <!-- ================= SEÇÃO 6: EVENTOS ================= -->
+    <section id="eventos" class="relative scroll-mt-20 overflow-clip bg-[#F9A6CD] py-16">
+      <!-- Brilho atrás do título (decorativo) -->
+      <div class="pointer-events-none absolute left-1/2 top-8 h-40 w-64 -translate-x-1/2 rounded-full bg-white/30 blur-3xl" aria-hidden="true"></div>
+      <!-- Fadinha (troque pela imagem) -->
+      <img loading="lazy" decoding="async" src={asset("imgs/decoracao/variacao-fada_em_pe.webp")} alt="" aria-hidden="true" class="pointer-events-none absolute -left-2 top-8 h-24 w-16 object-contain sm:left-8" />
+
+      <div class="relative mx-auto max-w-5xl px-4 sm:px-8 lg:px-16">
+        <div class="anim-up text-center">
+          <h2 class="font-display text-4xl font-bold italic leading-10 text-choco">Eventos</h2>
+          <p class="mx-auto mt-4 max-w-xs text-lg font-semibold leading-8 sm:max-w-md">Mais do que bolos: <span class="text-rosa">experiências</span> que adoçam momentos</p>
+        </div>
+
+        <div class="anim-children mt-8 flex flex-col gap-8 lg:grid lg:grid-cols-2 lg:items-start lg:gap-16">
+        <article class="overflow-hidden rounded-3xl bg-white shadow-[0_8px_16px_rgba(146,78,5,.35)]">
+          <header class="bg-rosa px-4 pb-2 pt-4">
+            <h3 class="text-center text-lg font-semibold leading-8 text-white sm:text-xl">Festival de Fatias</h3>
+          </header>
+          <div class="toldo" aria-hidden="true"></div>
+          <div class="px-4 pb-4 pt-2">
+            <p class="text-center text-xs leading-4 sm:text-sm sm:leading-6">Uma experiência criada para quem ama descobrir novos sabores. Confira alguns dos produtos que fizeram parte desse evento.</p>
+            <!-- Fotos do evento (troque os src/alt) -->
+            <div class="mt-4 grid h-40 grid-cols-3 grid-rows-2 gap-2 sm:h-56">
+              <img loading="lazy" decoding="async" src={asset("imgs/estabelecimento/interior_loja2.webp")} alt="Produto do Festival de Fatias" class="col-span-2 row-span-2 h-full w-full object-cover" />
+              <img loading="lazy" decoding="async" src={asset("imgs/produtos/tarteletes.webp")} alt="Produto do Festival de Fatias" class="h-full w-full object-cover" />
+              <img loading="lazy" decoding="async" src={asset("imgs/galeria/cake4.webp")} alt="Produto do Festival de Fatias" class="h-full w-full object-cover" />
+            </div>
+            <div class="mt-4 flex justify-end">
+              <button type="button" data-evento="fatias" aria-haspopup="dialog"
+                      class="text-xs font-semibold leading-4 text-rosa underline underline-offset-2 transition hover:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rosa">Ver detalhes →</button>
+            </div>
+          </div>
+        </article>
+        <!-- Laço decorativo (só mobile) -->
+        <div class="flex justify-center lg:hidden" aria-hidden="true">
+          <svg class="h-8 w-48 text-white/80" viewBox="0 0 200 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 16c6-10 12 10 18 0s12 10 18 0 12 10 18 0 12 10 18 0" />
+            <path d="M198 16c-6-10-12 10-18 0s-12 10-18 0-12 10-18 0-12 10-18 0" />
+            <path d="M100 16c-8-12-20-8-18 0s10 8 18 0c8-12 20-8 18 0s-10 8-18 0zM100 16l-6 12M100 16l6 12" />
+          </svg>
+        </div>
+        <article class="overflow-hidden rounded-3xl bg-white shadow-[0_8px_16px_rgba(146,78,5,.35)]">
+          <header class="bg-rosa px-4 pb-2 pt-4">
+            <h3 class="text-center text-lg font-semibold leading-8 text-white sm:text-xl">Festival do Morango do amor</h3>
+          </header>
+          <div class="toldo" aria-hidden="true"></div>
+          <div class="px-4 pb-4 pt-2">
+            <p class="text-center text-xs leading-4 sm:text-sm sm:leading-6">Para aqueles amantes de morango e maçã do amor. Confira alguns dos produtos que fizeram parte desse evento.</p>
+            <!-- Fotos do evento (troque os src/alt) -->
+            <div class="mt-4 grid h-40 grid-cols-3 grid-rows-2 gap-2 sm:h-56">
+              <img loading="lazy" decoding="async" src={asset("imgs/estabelecimento/interior_loja2.webp")} alt="Produto do Festival do Morango do amor" class="col-span-2 row-span-2 h-full w-full object-cover" />
+              <img loading="lazy" decoding="async" src={asset("imgs/galeria/cake14.webp")} alt="Produto do Festival do Morango do amor" class="h-full w-full object-cover" />
+              <img loading="lazy" decoding="async" src={asset("imgs/galeria/cake2.webp")} alt="Produto do Festival do Morango do amor" class="h-full w-full object-cover" />
+            </div>
+            <div class="mt-4 flex justify-end">
+              <button type="button" data-evento="morango" aria-haspopup="dialog"
+                      class="text-xs font-semibold leading-4 text-rosa underline underline-offset-2 transition hover:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rosa">Ver detalhes →</button>
+            </div>
+          </div>
+        </article>
+        </div>
+      </div>
+
+      <!-- ===== MODAL (um só, preenchido pelo JavaScript conforme o evento clicado) ===== -->
+      <dialog id="evento-modal" aria-labelledby="evento-titulo"
+              class="m-auto w-[calc(100%-48px)] max-w-sm overflow-hidden rounded-lg bg-white p-0 text-black backdrop:bg-black/50">
+        <div class="relative">
+          <!-- X fixo: fica fora da área que rola, então não sai do lugar -->
+          <button id="evento-fechar" type="button" aria-label="Fechar"
+                  class="absolute right-4 top-4 z-10 rounded-full bg-white/90 p-2 text-rosa transition hover:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rosa">
+            <svg class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+          </button>
+
+          <!-- Área que rola -->
+          <div id="evento-scroll" class="max-h-[calc(100dvh-64px)] overflow-y-auto px-6 pb-8 pt-16">
+
+          <h3 id="evento-titulo" class="text-center text-xl font-semibold leading-8 text-choco"></h3>
+
+          <img loading="lazy" decoding="async" id="evento-imagem" src="" alt="" class="mt-6 h-32 w-full object-cover" />
+
+          <h4 class="mt-8 text-base font-semibold leading-6 text-choco">O que foi esse evento?</h4>
+          <p id="evento-oque" class="mt-1 text-sm leading-6"></p>
+
+          <h4 class="mt-8 text-base font-semibold leading-6 text-choco">Quando geralmente ocorre?</h4>
+          <p id="evento-quando" class="mt-1 text-sm leading-6"></p>
+
+          <h4 class="mt-8 text-base font-semibold leading-6 text-choco">Principais produtos</h4>
+          <p id="evento-produtos-intro" class="mt-1 text-sm leading-6"></p>
+          <ul id="evento-produtos" class="list-disc pl-8 text-sm leading-6"></ul>
+
+          <div class="mt-8 text-center">
+            <p class="text-sm leading-6">Gostou desse evento?<br /><strong class="font-semibold">Fale com a Sonho Encantado</strong></p>
+            <a href={whatsappUrl()} target="_blank" rel="noopener"
+               class="mt-4 inline-flex h-12 items-center gap-2 rounded-full bg-rosa px-6 text-sm font-semibold text-white transition hover:brightness-95"><svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M8.6 7.8c.3-.5.8-.4 1 0l.8 1.7c.1.3 0 .6-.2.8l-.6.7c.8 1.5 1.8 2.4 3.3 3.2l.7-.7c.2-.2.5-.3.8-.2l1.7.8c.4.2.5.7.1 1.1-.6.8-1.6 1.2-2.6.9-3-.9-5-3-5.8-5.5-.2-.9 0-1.9.8-2.8z" fill="currentColor" stroke="none" /></svg>Acessar Whatsapp</a>
+
+            <p class="mt-8 text-sm leading-6">Veja mais fotos e eventos:</p>
+            <a href={instagramUrl} target="_blank" rel="noopener"
+               class="mt-2 inline-flex h-12 items-center gap-2 rounded-full bg-rosa px-6 text-sm font-semibold text-white transition hover:brightness-95"><svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>Acessar Instagram</a>
+          </div>
+          </div>
+        </div>
+      </dialog>
+    </section>
+
+<!-- JavaScript: Modal Dos Eventos (o Astro empacota e otimiza este script) -->
+<script>
+      import { asset } from '../lib/asset';
+
+    (() => {
+      /* ====== TEXTOS DOS EVENTOS — edite aqui ====== */
+      const EVENTOS = {
+        fatias: {
+          titulo: 'Festival de Fatias',
+          imagem: asset('imgs/estabelecimento/interior_loja2.webp'),
+          imagemAlt: 'Foto do Festival de Fatias',
+          oQue: 'Uma experiência…', // TODO: completar o texto
+          quando: '15 de Janeiro',
+          produtosIntro: 'Sabores de fatias de bolo:',
+          produtos: ['Oreo', 'Abacaxi com coco', 'Prestígio', 'Ninho com morango', 'Pudim', 'E muitos mais!'],
+        },
+        morango: {
+          titulo: 'Festival do Morango do amor',
+          imagem: asset('imgs/estabelecimento/interior_loja2.webp'),
+          imagemAlt: 'Foto do Festival do Morango do amor',
+          oQue: '[Texto sobre o evento — a definir]',
+          quando: '[Data — a definir]',
+          produtosIntro: '[Introdução dos produtos — a definir]',
+          produtos: ['[Produto 1]', '[Produto 2]', '[Produto 3]'],
+        },
+      };
+
+      const modal = document.getElementById('evento-modal');
+      const el = (id) => document.getElementById(id);
+
+      const abrir = (chave) => {
+        const ev = EVENTOS[chave];
+        if (!ev) return;
+        el('evento-titulo').textContent = ev.titulo;
+        el('evento-imagem').src = ev.imagem;
+        el('evento-imagem').alt = ev.imagemAlt;
+        el('evento-oque').textContent = ev.oQue;
+        el('evento-quando').textContent = ev.quando;
+        el('evento-produtos-intro').textContent = ev.produtosIntro;
+        const lista = el('evento-produtos');
+        lista.replaceChildren(...ev.produtos.map((nome) => {
+          const li = document.createElement('li');
+          li.textContent = nome;
+          return li;
+        }));
+        el('evento-scroll').scrollTop = 0;
+        modal.showModal();                       // já cuida de foco, tecla Esc e fundo inerte
+        document.body.classList.add('overflow-hidden');
+      };
+
+      document.querySelectorAll('[data-evento]').forEach((btn) =>
+        btn.addEventListener('click', () => abrir(btn.dataset.evento)));
+
+      el('evento-fechar').addEventListener('click', () => modal.close());
+      // Clique no fundo escurecido (fora do conteúdo) fecha
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
+      modal.addEventListener('close', () => document.body.classList.remove('overflow-hidden'));
+    })();
+  </script>

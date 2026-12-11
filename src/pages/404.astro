@@ -1,0 +1,34 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { asset } from '../lib/asset';
+---
+
+<Layout titulo="Página não encontrada | Sonho Encantado" semIndexar>
+  <main class="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 py-16 text-center">
+    <div class="pointer-events-none absolute -left-16 -top-16 h-64 w-64 rounded-full bg-areia blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -bottom-16 -right-16 h-64 w-64 rounded-full bg-rosa/30 blur-3xl" aria-hidden="true"></div>
+
+    <img src={asset('imgs/logo/logo.webp')} alt="" aria-hidden="true" class="relative h-32 w-32 object-contain" />
+
+    <p class="relative mt-8 font-display text-6xl leading-none text-rosa sm:text-8xl">404</p>
+    <h1 class="relative mt-4 font-display text-3xl leading-10 text-choco sm:text-4xl">Ops! Esse doce não está no cardápio</h1>
+    <p class="relative mt-4 max-w-md text-base leading-6">
+      A página que você procura não existe ou mudou de lugar. Que tal voltar e escolher outra delícia?
+    </p>
+
+    <div class="relative mt-8 flex flex-wrap justify-center gap-4">
+      <a
+        href={asset('')}
+        class="inline-flex h-12 items-center rounded-full bg-rosa px-8 text-sm font-semibold text-white transition hover:brightness-95"
+      >
+        Voltar ao início
+      </a>
+      <a
+        href={asset('#catalogo')}
+        class="inline-flex h-12 items-center rounded-full border border-choco px-8 text-sm font-semibold text-choco transition hover:bg-choco hover:text-creme"
+      >
+        Ver catálogo
+      </a>
+    </div>
+  </main>
+</Layout>

@@ -1,0 +1,81 @@
+---
+import { asset } from '../lib/asset';
+import { instagramUrl } from '../lib/contato';
+---
+
+    <!-- ================= SEÇÃO 2: QUEM SOMOS ================= -->
+    <section id="quem-somos" class="relative scroll-mt-20 overflow-clip py-16">
+
+      <!-- Estrela reutilizável (desenhada uma vez, usada várias com <use>) -->
+      <svg class="absolute h-0 w-0" aria-hidden="true">
+        <symbol id="estrela" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z" /></symbol>
+      </svg>
+
+      <!-- ===== Imagens de fundo (decorativas) =====
+           Regras: position absolute + pointer-events-none + alt="" + aria-hidden.
+           Se o arquivo ainda não existir, o navegador não mostra nada. -->
+      <img loading="lazy" decoding="async" src={asset("imgs/logo/logo.webp")} alt="" aria-hidden="true"
+           class="pointer-events-none absolute -right-16 top-16 w-48 select-none sm:right-8 sm:w-64 lg:right-24 lg:w-80 lg:h-80" />
+
+      <!-- Estrelas decorativas -->
+      <img src="imgs/decoracao/brilho-choco.webp" class="pointer-events-none absolute -left-2 top-40 h-24 w-12">
+      <img src="imgs/decoracao/brilho-choco.webp" class="pointer-events-none absolute left-6 top-72 h-8 w-8">
+      <img src="imgs/decoracao/brilho-simples-rosa.webp" class="pointer-events-none absolute right-8 top-80 h-6 w-6 lg:h-10 lg:w-10 text-rosa" aria-hidden="true">
+      <img src="imgs/decoracao/brilho-simples-rosa.webp" class="pointer-events-none absolute left-4 top-[480px] h-8 w-8 text-rosa" aria-hidden="true">
+      <img src="imgs/decoracao/brilho-simples-rosa.webp" class="pointer-events-none absolute bottom-16 right-4 h-8 w-8 text-rosa" aria-hidden="true">
+      <img src="imgs/decoracao/brilho-choco.webp" class="pointer-events-none absolute -right-2 bottom-0 h-16 w-12">
+
+      <div class="relative mx-auto max-w-lg px-4 sm:px-6">
+        <h2 class="anim-up text-center font-display text-4xl font-bold italic leading-10 text-choco">Quem somos</h2>
+
+        <!-- Bolo de 3 andares -->
+        <div class="anim-children mx-auto mt-16 w-full max-w-80 sm:max-w-sm">
+
+          <!-- Redes sociais -->
+          <ul class="mb-4 flex justify-center gap-8">
+            <li>
+              <a href={instagramUrl} target="_blank" rel="noopener" aria-label="Instagram da Sonho Encantado"
+                 class="flex h-10 w-10 items-center justify-center rounded-full bg-rosa text-white transition hover:brightness-95">
+                <img loading="lazy" decoding="async" src={asset("imgs/icons/icon-instagram-white.svg")} alt="Ícone do Instagram" class="h-6 w-6" />
+              </a>
+            </li>
+            <li>
+              <!-- Troque pelo ícone/link da outra rede social do design -->
+              <a href="#" aria-label="Outra rede social"
+                 class="flex h-10 w-10 items-center justify-center rounded-full bg-rosa text-white transition hover:brightness-95">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                </svg>
+              </a>
+            </li>
+          </ul>
+
+          <!-- Andar 1: dona da loja -->
+          <div class="mx-auto flex w-[45%] items-center gap-2 rounded-t-lg border border-b-0 border-choco p-2">
+            <img loading="lazy" decoding="async" src={asset("imgs/estabelecimento/dona_loja.webp")} alt="Patrícia Gularte, dona da loja"
+                 class="h-16 w-16 shrink-0 rounded-xl object-cover sm:h-20 sm:w-20" />
+            <p class="text-[10px] leading-4">Dona da loja:<span class="block text-xs font-semibold leading-4 sm:text-sm sm:leading-5">Patrícia Gularte</span></p>
+          </div>
+          <div class="mx-auto h-2 w-[45%] bg-choco"></div>
+
+          <!-- Andar 2: estabelecimento -->
+          <div class="mx-auto grid w-[70%] grid-cols-2 gap-2 rounded-t-lg border border-b-0 border-choco p-2">
+            <img loading="lazy" decoding="async" src={asset("imgs/estabelecimento/fachada.webp")} alt="Fachada do estabelecimento"
+                 class="col-span-2 h-24 w-full rounded-xl object-cover sm:h-32" />
+            <img loading="lazy" decoding="async" src={asset("imgs/estabelecimento/interior_loja.webp")} alt="Interior do estabelecimento"
+                 class="h-16 w-full rounded-xl object-cover sm:h-24" />
+            <img loading="lazy" decoding="async" src={asset("imgs/estabelecimento/interior_loja2.webp")} alt="Produção dos bolos"
+                 class="h-16 w-full rounded-xl object-cover sm:h-24" />
+          </div>
+          <div class="mx-auto h-2 w-[70%] bg-choco"></div>
+
+          <!-- Andar 3: texto -->
+          <div class="rounded-b-3xl border border-choco p-6 text-center text-sm leading-6 sm:p-8 sm:text-base">
+            <p>
+              Somos a Sonho Encantado, temos o objetivo de transformar cada pedaço em doces e encantadas memórias.
+              Estamos desde 2015 levando <span class="text-rosa">amor, carinho</span> e <span class="text-rosa">muito sabor</span> em nossos produtos.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>

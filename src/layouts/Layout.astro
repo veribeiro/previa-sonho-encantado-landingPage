@@ -1,0 +1,95 @@
+---
+import '@fontsource/poppins/latin-400.css';
+import '@fontsource/poppins/latin-500.css';
+import '@fontsource/poppins/latin-600.css';
+import '@fontsource/poppins/latin-500-italic.css';
+import '@fontsource/oleo-script/latin-400.css';
+import '@fontsource/oleo-script/latin-700.css';
+import '../styles/global.css';
+
+import { EM_DEMO, DADOS } from '../../site.config.mjs';
+import { asset } from '../lib/asset';
+
+interface Props {
+  titulo?: string;
+  descricao?: string;
+  /** força noindex (ex.: página 404) */
+  semIndexar?: boolean;
+  /** imagem de pré-visualização (WhatsApp, Instagram, Facebook...) — 1200x630 */
+  imagemOg?: string;
+}
+
+const {
+  titulo = `${DADOS.nome} | Bolos sob medida`,
+  descricao = DADOS.descricao,
+  semIndexar = false,
+  imagemOg = 'imgs/og-image.jpg',
+} = Astro.props;
+
+// Em DEMO nada é indexado; no site final só a 404 fica de fora.
+const indexar = !EM_DEMO && !semIndexar;
+
+const origem = Astro.site ?? Astro.url;
+const urlCanonica = new URL(Astro.url.pathname, origem).href;
+const urlImagemOg = new URL(asset(imagemOg), origem).href;
+
+// Schema local (Google / IAs): só no site final, com os dados reais
+const schemaLocal = {
+  '@context': 'https://schema.org',
+  '@type': 'Bakery',
+  name: DADOS.nome,
+  description: DADOS.descricao,
+  url: new URL(asset(''), origem).href,
+  image: urlImagemOg,
+  telephone: `+${DADOS.whatsapp}`,
+  email: DADOS.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: DADOS.endereco,
+    addressLocality: DADOS.cidade,
+    addressRegion: DADOS.uf,
+    addressCountry: 'BR',
+  },
+  openingHoursSpecification: DADOS.horarios.map((h) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: h.dias,
+    opens: h.abre,
+    closes: h.fecha,
+  })),
+  sameAs: [`https://instagram.com/${DADOS.instagramUsuario}`],
+};
+---
+
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <link rel="icon" type="image/svg+xml" href={asset('favicon.svg')} />
+    <link rel="canonical" href={urlCanonica} />
+    <link rel="preload" as="image" href={asset('imgs/hero/fundo_hero.webp')} media="(min-width: 1024px)" fetchpriority="high" />
+    <link rel="preload" as="image" href={asset('imgs/hero/fundo_hero_mobile.webp')} media="(min-width: 360px)" fetchpriority="high" />
+    <meta name="theme-color" content="#F2E8DF" />
+    <meta name="generator" content={Astro.generator} />
+
+    {indexar ? <meta name="robots" content="index, follow" /> : <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- Pré-visualização ao compartilhar o link -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={DADOS.nome} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={urlCanonica} />
+    <meta property="og:image" content={urlImagemOg} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {indexar && <script type="application/ld+json" is:inline set:html={JSON.stringify(schemaLocal)} />}
+  </head>
+
+  <body class="bg-creme font-sans text-black antialiased">
+    <slot />
+  </body>
+</html>

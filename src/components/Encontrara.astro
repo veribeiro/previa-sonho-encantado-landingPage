@@ -1,0 +1,63 @@
+---
+import { asset } from '../lib/asset';
+---
+
+    <!-- ================= SEÇÃO 3: O QUE VOCÊ ENCONTRARÁ ================= -->
+    <section id="o-que-voce-encontrara" class="scroll-mt-20 pt-8">
+      <h2 class="anim-up px-4 pb-8 text-center font-display text-3xl font-bold italic leading-10 text-choco sm:text-4xl">O que você encontrará</h2>
+
+      <!-- Degradê: #F0DFD0 → #FFC5D3 com 70% de opacidade (bg-gradient-to-r from-bege to-rosaclaro/70) -->
+
+      <!-- Card 1: Variedade (imagem à esquerda) -->
+      <article class="relative border-b-8 border-choco bg-gradient-to-r from-bege to-rosaclaro/70">
+        <!-- Fadinha decorativa (troque pela imagem) -->
+        <img loading="lazy" decoding="async" src={asset("imgs/decoracao/fada-sentada.webp")} alt="" aria-hidden="true"
+             class="pointer-events-none absolute left-4 top-0 h-16 w-10 sm:left-8 sm:h-27 sm:w-19 lg:left-16"  />
+        <div class="mx-auto grid max-w-6xl grid-cols-2 items-center gap-4 px-4 py-8 md:gap-16 md:px-8 md:py-16 lg:px-16">
+          <!-- ESPAÇO DA IMAGEM -->
+          <img loading="lazy" decoding="async" src={asset("imgs/produtos/bento_cake_variedade.webp")} alt="Bento cake decorado em embalagem"
+               class="h-40 w-full object-contain sm:h-56 md:h-80 anim-left" />
+          <div class="text-center text-choco anim-right">
+            <h3 class="break-words font-sans text-lg font-medium italic uppercase leading-6 text-choco/50 sm:text-3xl sm:leading-8 md:text-4xl md:leading-10 lg:text-5xl">Variedade</h3>
+            <img loading="lazy" decoding="async" src={asset("imgs/decoracao/brilho-divisoria.webp")} class="mx-auto my-2 h-2 w-15 sm:h-3 sm:w-23" aria-hidden="true" />
+            <p class="text-xs font-semibold leading-4 sm:text-sm sm:leading-6">Opções para todos os momentos</p>
+            <p class="mt-1 text-sm leading-6 sm:text-base md:text-lg md:leading-7">Bolos Bento, cupcakes, bolos caseiros, bolos de aniversário, doces e muito mais.</p>
+            <!-- ESPAÇO DO SELO -->
+            <img loading="lazy" decoding="async" src={asset("imgs/decoracao/selo_variedade.webp")} alt="Selo Variedade"
+                 class="mx-auto mt-4 h-16 w-16 rounded-full object-cover md:h-24 md:w-24" />
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2: Qualidade (imagem à direita) -->
+      <article class="border-b-8 border-choco bg-gradient-to-r from-bege to-rosaclaro/70">
+        <div class="mx-auto grid max-w-6xl grid-cols-2 items-center gap-4 px-4 py-8 md:gap-16 md:px-8 md:py-16 lg:px-16">
+          <div class="text-center text-choco anim-left">
+            <h3 class="break-words font-sans text-lg font-medium italic uppercase leading-6 text-choco/50 sm:text-3xl sm:leading-8 md:text-4xl md:leading-10 lg:text-5xl">Qualidade</h3>
+            <img loading="lazy" decoding="async" src={asset("imgs/decoracao/brilho-divisoria.webp")} class="mx-auto my-2 h-2 w-15 sm:h-3 sm:w-23" aria-hidden="true" />
+            <p class="text-xs font-semibold leading-4 sm:text-sm sm:leading-6">Bonito por fora, delicioso por dentro</p>
+            <p class="mt-1 text-sm leading-6 sm:text-base md:text-lg md:leading-7">Bolos preparados para unir uma apresentação encantadora a um sabor especial.</p>
+            <img loading="lazy" decoding="async" src={asset("imgs/decoracao/selo_qualidade.webp")} alt="Selo Qualidade"
+                 class="mx-auto mt-4 h-16 w-16 rounded-full object-cover md:h-24 md:w-24" />
+          </div>
+          <img loading="lazy" decoding="async" src={asset("imgs/produtos/fatia_bolo_qualidade.webp")} alt="Fatia de bolo de chocolate com recheio"
+               class="h-40 w-full object-contain sm:h-56 md:h-80 anim-right" />
+        </div>
+      </article>
+
+      <!-- Card 3: Exclusividade (imagem à esquerda) -->
+      <article class="border-b-8 border-choco bg-gradient-to-r from-bege to-rosaclaro/70">
+        <div class="mx-auto grid max-w-6xl grid-cols-2 items-center gap-4 px-4 py-8 md:gap-16 md:px-8 md:py-16 lg:px-16">
+          <img loading="lazy" decoding="async" src={asset("imgs/produtos/bolo_decorado_exclusividade.webp")} alt="Bolo decorado com cobertura de caramelo e cerejas"
+               class="h-40 w-full object-contain sm:h-56 md:h-80 anim-left" />
+          <div class="text-center text-choco anim-right">
+            <h3 class="break-words font-sans text-lg font-medium italic uppercase leading-6 text-choco/50 sm:text-3xl sm:leading-8 md:text-4xl md:leading-10 lg:text-5xl">Exclusividade</h3>
+            <img loading="lazy" decoding="async" src={asset("imgs/decoracao/brilho-divisoria.webp")} class="mx-auto my-2 h-2 w-15 sm:h-3 sm:w-23" aria-hidden="true" />
+            <p class="text-xs font-semibold leading-4 sm:text-sm sm:leading-6">Um projeto só seu</p>
+            <p class="mt-1 text-sm leading-6 sm:text-base md:text-lg md:leading-7">A decoração é pensada sob medida para tornar sua comemoração ainda mais special.</p>
+            <img loading="lazy" decoding="async" src={asset("imgs/decoracao/selo_exclusivo.webp")} alt="Selo Exclusividade"
+                 class="mx-auto mt-4 h-16 w-16 rounded-full object-cover md:h-24 md:w-24" />
+          </div>
+        </div>
+      </article>
+    </section>

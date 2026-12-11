@@ -1,0 +1,223 @@
+---
+import { asset } from '../lib/asset';
+---
+
+    <!-- ================= SEÇÃO 5: DEPOIMENTOS ================= -->
+    <section id="depoimentos" class="relative scroll-mt-20 overflow-clip">
+
+      <!-- Ícone de pessoa reutilizável -->
+      <img loading="lazy" decoding="async" src={asset("imgs/icons/user.svg")} id="pessoa" class="hidden" aria-hidden="true" />
+
+      <!-- Depoimentos -->
+      <div id="dep-area" class="relative py-16">
+        <!-- Estrelas decorativas -->
+        <img src="imgs/decoracao/brilho-simples-rosa.webp" class="pointer-events-none absolute left-4 top-24 h-8 w-8 text-rosa sm:left-16 sm:h-12 sm:w-12" aria-hidden="true">
+        <img src="imgs/decoracao/brilho-simples-rosa.webp" class="pointer-events-none absolute left-12 top-16 h-6 w-6 text-rosa sm:left-24 sm:h-8 sm:w-8" aria-hidden="true">
+        <img src="imgs/decoracao/brilho-simples-choco.webp" class="pointer-events-none absolute bottom-12 right-8 h-8 w-8 text-choco sm:right-16" aria-hidden="true">
+
+        <div class="anim-up px-4 text-center">
+          <h2 class="font-display text-4xl font-bold italic leading-10 text-choco">Depoimentos</h2>
+          <p class="mt-4 text-base font-semibold leading-6 sm:text-lg">Quem experimenta, <span class="text-rosa">recomenda</span></p>
+        </div>
+
+        <div class="mx-auto max-w-6xl px-4 sm:px-8 lg:px-16">
+          <ul id="dep-track" role="list" tabindex="0" aria-label="Depoimentos de clientes"
+              class="anim-up relative mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-choco [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <!-- Troque o texto e o nome pelos depoimentos reais (8 cards = 4 páginas no celular, 3 no desktop) -->
+          <li class="relative flex h-56 w-50 shrink-0 snap-start flex-col justify-between rounded-3xl border border-choco bg-white p-4 sm:h-64 sm:rounded-[48px] sm:p-6 lg:w-[calc((100%-32px)/3)] ">
+            <div>
+              <p class="text-base leading-6 tracking-widest text-[#FFD84D]" aria-label="Nota 5 de 5">★★★★★</p>
+              <p class="mt-2 text-sm font-medium leading-6 sm:text-base">Depoimento do cliente</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-black text-white"><img loading="lazy" decoding="async" src={asset("imgs/icons/user.svg")} alt="Pessoa" class="h-5 w-5" /></span>
+              <span class="text-xs leading-4">Nome do cliente</span>
+            </div>
+          </li>
+          <li class="relative flex h-56 w-50 shrink-0 snap-start flex-col justify-between rounded-3xl border border-choco bg-white p-4 sm:h-64 sm:rounded-[48px] sm:p-6 lg:w-[calc((100%-32px)/3)]">
+            <div>
+              <p class="text-base leading-6 tracking-widest text-[#FFD84D]" aria-label="Nota 5 de 5">★★★★★</p>
+              <p class="mt-2 text-sm font-medium leading-6 sm:text-base">Depoimento do cliente</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-black text-white"><img loading="lazy" decoding="async" src={asset("imgs/icons/user.svg")} alt="Pessoa" class="h-5 w-5" /></span>
+              <span class="text-xs leading-4">Nome do cliente</span>
+            </div>
+          </li>
+          <li class="relative flex h-56 w-50 shrink-0 snap-start flex-col justify-between rounded-3xl border border-choco bg-white p-4 sm:h-64 sm:rounded-[48px] sm:p-6 lg:w-[calc((100%-32px)/3)]">
+            <div>
+              <p class="text-base leading-6 tracking-widest text-[#FFD84D]" aria-label="Nota 5 de 5">★★★★★</p>
+              <p class="mt-2 text-sm font-medium leading-6 sm:text-base">Depoimento do cliente</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-black text-white"><img loading="lazy" decoding="async" src={asset("imgs/icons/user.svg")} alt="Pessoa" class="h-5 w-5" /></span>
+              <span class="text-xs leading-4">Nome do cliente</span>
+            </div>
+          </li>
+          <li class="relative flex h-56 w-50 shrink-0 snap-start flex-col justify-between rounded-3xl border border-choco bg-white p-4 sm:h-64 sm:rounded-[48px] sm:p-6 lg:w-[calc((100%-32px)/3)]">
+            <div>
+              <p class="text-base leading-6 tracking-widest text-[#FFD84D]" aria-label="Nota 5 de 5">★★★★★</p>
+              <p class="mt-2 text-sm font-medium leading-6 sm:text-base">Depoimento do cliente</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-black text-white"><img loading="lazy" decoding="async" src={asset("imgs/icons/user.svg")} alt="Pessoa" class="h-5 w-5" /></span>
+              <span class="text-xs leading-4">Nome do cliente</span>
+            </div>
+          </li>
+          <li class="relative flex h-56 w-50 shrink-0 snap-start flex-col justify-between rounded-3xl border border-choco bg-white p-4 sm:h-64 sm:rounded-[48px] sm:p-6 lg:w-[calc((100%-32px)/3)]">
+            <div>
+              <p class="text-base leading-6 tracking-widest text-[#FFD84D]" aria-label="Nota 5 de 5">★★★★★</p>
+              <p class="mt-2 text-sm font-medium leading-6 sm:text-base">Depoimento do cliente</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-black text-white"><img loading="lazy" decoding="async" src={asset("imgs/icons/user.svg")} alt="Pessoa" class="h-5 w-5" /></span>
+              <span class="text-xs leading-4">Nome do cliente</span>
+            </div>
+          </li>
+          <li class="relative flex h-56 w-50 shrink-0 snap-start flex-col justify-between rounded-3xl border border-choco bg-white p-4 sm:h-64 sm:rounded-[48px] sm:p-6 lg:w-[calc((100%-32px)/3)]">
+            <div>
+              <p class="text-base leading-6 tracking-widest text-[#FFD84D]" aria-label="Nota 5 de 5">★★★★★</p>
+              <p class="mt-2 text-sm font-medium leading-6 sm:text-base">Depoimento do cliente</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-black text-white"><img loading="lazy" decoding="async" src={asset("imgs/icons/user.svg")} alt="Pessoa" class="h-5 w-5" /></span>
+              <span class="text-xs leading-4">Nome do cliente</span>
+            </div>
+          </li>
+          <li class="relative flex h-56 w-50 shrink-0 snap-start flex-col justify-between rounded-3xl border border-choco bg-white p-4 sm:h-64 sm:rounded-[48px] sm:p-6 lg:w-[calc((100%-32px)/3)]">
+            <div>
+              <p class="text-base leading-6 tracking-widest text-[#FFD84D]" aria-label="Nota 5 de 5">★★★★★</p>
+              <p class="mt-2 text-sm font-medium leading-6 sm:text-base">Depoimento do cliente</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-black text-white"><img loading="lazy" decoding="async" src={asset("imgs/icons/user.svg")} alt="Pessoa" class="h-5 w-5" /></span>
+              <span class="text-xs leading-4">Nome do cliente</span>
+            </div>
+          </li>
+          <li class="relative flex h-56 w-50 shrink-0 snap-start flex-col justify-between rounded-3xl border border-choco bg-white p-4 sm:h-64 sm:rounded-[48px] sm:p-6 lg:w-[calc((100%-32px)/3)]">
+            <div>
+              <p class="text-base leading-6 tracking-widest text-[#FFD84D]" aria-label="Nota 5 de 5">★★★★★</p>
+              <p class="mt-2 text-sm font-medium leading-6 sm:text-base">Depoimento do cliente</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-black text-white"><img loading="lazy" decoding="async" src={asset("imgs/icons/user.svg")} alt="Pessoa" class="h-5 w-5" /></span>
+              <span class="text-xs leading-4">Nome do cliente</span>
+            </div>
+          </li>
+          </ul>
+        </div>
+
+        <!-- Indicadores (bolinhas) -->
+        <div id="dep-dots" class="mt-8 flex justify-center gap-4"></div>
+      </div>
+
+      <!-- Galeria: bolos que fizeram parte de momentos especiais -->
+      <div class="relative bg-[#F9A6CD] py-8">
+        <!-- Varinha mágica -->
+        <img loading="lazy" decoding="async" src={asset("imgs/decoracao/varinha.webp")} alt="" aria-hidden="true" class="pointer-events-none absolute right-24 top-7 h-10 w-10 object-contain sm:right-16 lg:h-12 lg:w-12" />
+        <h3 class="anim-up mx-auto max-w-xs px-4 pb-8 text-center text-base font-semibold leading-6 sm:max-w-md sm:text-lg">Bolos que fizeram parte de momentos especiais.</h3>
+        <div class="pointer-events-none absolute top-1/2 -left-10 z-10 h-80 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-rosaclaro blur-3xl sm:h-80 sm:w-80" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute top-1/2 -right-40 z-10 h-80 w-2 -translate-y-1/2 rounded-full bg-rosaclaro blur-3xl sm:h-80 sm:w-80" aria-hidden="true"></div>
+        <div class="anim-left flex overflow-hidden">
+          <ul class="flex min-w-full shrink-0 items-center justify-around gap-4 pr-4 whitespace-nowrap motion-reduce:animate-none animate-marquee"><li><img loading="lazy" decoding="async" src={asset("imgs/produtos/bolo_aniversario.webp")} alt="Bolo feito pela Sonho Encantado" class="h-24 w-36 rounded-lg object-cover" /></li><li><img loading="lazy" decoding="async" src={asset("imgs/produtos/bento_cake.webp")} alt="Bolo feito pela Sonho Encantado" class="h-24 w-36 rounded-lg object-cover" /></li><li><img loading="lazy" decoding="async" src={asset("imgs/produtos/bolo_caseiro.webp")} alt="Bolo feito pela Sonho Encantado" class="h-24 w-36 rounded-lg object-cover" /></li><li><img loading="lazy" decoding="async" src={asset("imgs/produtos/bolo_copo.webp")} alt="Bolo feito pela Sonho Encantado" class="h-24 w-36 rounded-lg object-cover" /></li><li><img loading="lazy" decoding="async" src={asset("imgs/produtos/bolo_decorado.webp")} alt="Bolo feito pela Sonho Encantado" class="h-24 w-36 rounded-lg object-cover" /></li><li><img loading="lazy" decoding="async" src={asset("imgs/produtos/cheescake.webp")} alt="Bolo feito pela Sonho Encantado" class="h-24 w-36 rounded-lg object-cover" /></li></ul>
+          <ul class="flex min-w-full shrink-0 items-center justify-around gap-4 pr-4 whitespace-nowrap motion-reduce:animate-none animate-marquee" aria-hidden="true"><li><img loading="lazy" decoding="async" src={asset("imgs/produtos/doces.webp")} alt="" class="h-24 w-36 rounded-lg object-cover" /></li><li><img loading="lazy" decoding="async" src={asset("imgs/produtos/tarteletes.webp")} alt="" class="h-24 w-36 rounded-lg object-cover" /></li><li><img loading="lazy" decoding="async" src={asset("imgs/galeria/cake13.webp")} alt="" class="h-24 w-36 rounded-lg object-cover" /></li><li><img loading="lazy" decoding="async" src={asset("imgs/galeria/cake14.webp")} alt="" class="h-24 w-36 rounded-lg object-cover" /></li><li><img loading="lazy" decoding="async" src={asset("imgs/galeria/cake15.webp")} alt="" class="h-24 w-36 rounded-lg object-cover" /></li><li><img loading="lazy" decoding="async" src={asset("imgs/galeria/cake16.webp")} alt="" class="h-24 w-36 rounded-lg object-cover" /></li></ul>
+        </div>
+        <div class="h-4"></div>
+        <div class="anim-right flex overflow-hidden">
+          <ul class="flex min-w-full shrink-0 items-center justify-around gap-4 pr-4 whitespace-nowrap motion-reduce:animate-none animate-marquee-reverse"><li><img loading="lazy" decoding="async" src={asset("imgs/galeria/cake1.webp")} alt="Bolo feito pela Sonho Encantado" class="h-24 w-36 rounded-lg object-cover" /></li><li><img loading="lazy" decoding="async" src={asset("imgs/galeria/cake2.webp")} alt="Bolo feito pela Sonho Encantado" class="h-24 w-36 rounded-lg object-cover" /></li><li><img loading="lazy" decoding="async" src={asset("imgs/galeria/cake3.webp")} alt="Bolo feito pela Sonho Encantado" class="h-24 w-36 rounded-lg object-cover" /></li><li><img loading="lazy" decoding="async" src={asset("imgs/galeria/cake4.webp")} alt="Bolo feito pela Sonho Encantado" class="h-24 w-36 rounded-lg object-cover" /></li><li><img loading="lazy" decoding="async" src={asset("imgs/galeria/cake5.webp")} alt="Bolo feito pela Sonho Encantado" class="h-24 w-36 rounded-lg object-cover" /></li><li><img loading="lazy" decoding="async" src={asset("imgs/galeria/cake6.webp")} alt="Bolo feito pela Sonho Encantado" class="h-24 w-36 rounded-lg object-cover" /></li></ul>
+          <ul class="flex min-w-full shrink-0 items-center justify-around gap-4 pr-4 whitespace-nowrap motion-reduce:animate-none animate-marquee-reverse" aria-hidden="true"><li><img loading="lazy" decoding="async" src={asset("imgs/galeria/cake7.webp")} alt="" class="h-24 w-36 rounded-lg object-cover" /></li><li><img loading="lazy" decoding="async" src={asset("imgs/galeria/cake8.webp")} alt="" class="h-24 w-36 rounded-lg object-cover" /></li><li><img loading="lazy" decoding="async" src={asset("imgs/galeria/cake9.webp")} alt="" class="h-24 w-36 rounded-lg object-cover" /></li><li><img loading="lazy" decoding="async" src={asset("imgs/galeria/cake10.webp")} alt="" class="h-24 w-36 rounded-lg object-cover" /></li><li><img loading="lazy" decoding="async" src={asset("imgs/galeria/cake11.webp")} alt="" class="h-24 w-36 rounded-lg object-cover" /></li><li><img loading="lazy" decoding="async" src={asset("imgs/galeria/cake12.webp")} alt="" class="h-24 w-36 rounded-lg object-cover" /></li></ul>
+        </div>
+      </div>
+    </section>
+
+<!-- JavaScript: Carrossel Dos Depoimentos (o Astro empacota e otimiza este script) -->
+<script>
+    (() => {
+      const track = document.getElementById('dep-track');
+      const area = document.getElementById('dep-area');
+      const dotsBox = document.getElementById('dep-dots');
+      const cards = [...track.children];
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const desktop = window.matchMedia('(min-width: 1024px)');
+
+      const INTERVAL = 4000;   // tempo entre cada passada (ms)
+      const HOLD = 10000;      // pausa após clique/toque (ms)
+
+      let page = 0, dots = [];
+      let hovering = false, held = false, holdTimer = null, inView = true;
+
+      const perPage = () => (desktop.matches ? 3 : 2);          // cards por página
+      const pageCount = () => Math.ceil(cards.length / perPage());
+      const maxScroll = () => track.scrollWidth - track.clientWidth;
+      const padLeft = () => parseFloat(getComputedStyle(track).paddingLeft) || 0;
+      const behavior = () => (reduce.matches ? 'auto' : 'smooth');
+
+      const goTo = (i) => {
+        const card = cards[Math.min(cards.length - 1, i * perPage())];
+        track.scrollTo({ left: Math.min(card.offsetLeft - padLeft(), maxScroll()), behavior: behavior() });
+      };
+
+      // Página atual calculada pela posição da rolagem (sem "pular" bolinha no final)
+      const currentPage = () => {
+        const last = pageCount() - 1;
+        if (track.scrollLeft >= maxScroll() - 4) return last;
+        const step = cards[1].offsetLeft - cards[0].offsetLeft;
+        return Math.min(last, Math.round(track.scrollLeft / step / perPage()));
+      };
+
+      const render = () => {
+        dotsBox.classList.toggle('hidden', maxScroll() <= 4);
+        page = currentPage();
+        dots.forEach((d, i) => {
+          d.classList.toggle('bg-choco', i === page);
+          d.classList.toggle('bg-white', i !== page);
+          d.setAttribute('aria-current', i === page ? 'true' : 'false');
+        });
+      };
+
+      // 4 bolinhas no celular (8 cards ÷ 2) e 3 no desktop (8 cards ÷ 3)
+      const buildDots = () => {
+        dotsBox.innerHTML = '';
+        dots = Array.from({ length: pageCount() }, (_, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'h-5 w-5 rounded-full border border-choco bg-white transition';
+          b.setAttribute('aria-label', 'Ir para a página ' + (i + 1) + ' de depoimentos');
+          b.addEventListener('click', () => goTo(i));
+          dotsBox.appendChild(b);
+          return b;
+        });
+        render();
+      };
+
+      // ----- Animação automática -----
+      const canPlay = () =>
+        !reduce.matches && !hovering && !held && inView && !document.hidden && maxScroll() > 4;
+
+      setInterval(() => { if (canPlay()) goTo((page + 1) % pageCount()); }, INTERVAL);
+
+      // Mouse em cima: pausa. Clique/toque: pausa por 10 s. Teclado (foco): pausa.
+      area.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hovering = true; });
+      area.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hovering = false; });
+      area.addEventListener('pointerdown', () => {
+        held = true;
+        clearTimeout(holdTimer);
+        holdTimer = setTimeout(() => { held = false; }, HOLD);
+      });
+      area.addEventListener('focusin', () => { hovering = true; });
+      area.addEventListener('focusout', () => { hovering = false; });
+
+      // Só anima quando a seção está visível na tela
+      new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { threshold: 0.3 }).observe(track);
+
+      let ticking = false;
+      track.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => { render(); ticking = false; });
+      }, { passive: true });
+      window.addEventListener('resize', render);
+      desktop.addEventListener('change', buildDots);
+      buildDots();
+    })();
+  </script>

@@ -1,0 +1,82 @@
+---
+import { asset } from '../lib/asset';
+---
+
+    <section id="inicio" class="relative overflow-hidden">
+      <!--
+        Fundo do hero (só desktop, a partir de lg).
+        A imagem entra como background via variável CSS: no celular ela nem é baixada.
+        A altura acompanha a largura da tela (proporção 17:10) e a imagem fica ENCOSTADA NA BASE (50%_100%):
+        se precisar cortar, corta só a faixa vazia do topo, nunca a parte de baixo.
+        Para um hero mais alto/baixo, mude o "17/10" (ex.: 16/10 = mais alto, 18/10 = mais baixo).
+      -->
+      <div style={`--bg-hero: url(${asset("imgs/hero/fundo_hero.webp")})`}
+           class="lg:mx-auto lg:flex lg:w-full lg:max-w-[1800px] lg:aspect-[23/10] lg:min-h-[560px] lg:items-center  lg:bg-[image:var(--bg-hero)] lg:bg-cover lg:bg-[position:50%_70%] lg:bg-no-repeat lg:bg-no-repeat shadow-[0_35px_35px_-15px_rgba(230,218,225,0.90)]">
+      <div class="mx-auto grid w-full max-w-6xl items-center lg:grid-cols-2 lg:gap-16 lg:px-6 lg:py-8">
+      
+
+        <!-- Imagem + selo (só celular/tablet: no desktop a foto já está no fundo) -->
+        <div class="relative anim-load lg:hidden">
+          <div class="relative h-[560px] bg-choco/10 p-6 sm:h-[560px] lg:h-[416px] lg:rounded-3xl">
+            <!-- Troque pela foto do bolo -->
+            <img fetchpriority="high" src={asset("imgs/hero/fundo_hero_mobile.webp")} alt="Mulher segurando bolo"
+                 class="h-full w-full rounded-3xl object-cover" />
+          </div>
+          <div class="absolute -bottom-10 left-1/2 flex h-20 w-28 -translate-x-1/2 items-center justify-center rounded-[50%] border border-black bg-white sm:h-24 sm:w-32">
+            <!-- Troque pelo logo: <img src="img/logo.png" alt="Sonho Encantado" class="h-16 object-contain" /> -->
+            <span class="font-display text-sm leading-4 text-black">Sonho Encantado</span>
+          </div>
+        </div>
+
+        <!-- Texto -->
+        <div class="px-4 pb-8 pt-16 sm:px-6 lg:px-0 lg:pb-0 lg:pt-0">
+          <h1 class="anim-load [--i:1] font-display text-2xl font-bold italic leading-8 text-choco sm:text-3xl sm:leading-10 lg:text-5xl lg:leading-[56px]">
+            Onde seus momentos especiais ganham um
+            <span class="inline-flex items-center gap-3 text-rosa"> <img src={asset("imgs/decoracao/brilho_pink.webp")} alt="Brilho" class="h-8 lg:h-12 lg:w-12" /> toque de encanto <img src={asset("imgs/decoracao/brilho_pink.webp")} alt="Brilho" class="h-8 lg:h-12 lg:w-12" /></span>
+          </h1>
+
+          <p class="anim-load [--i:2] mt-4 max-w-md text-base leading-6">
+            Na Sonho Encantado, cada bolo é pensado sob medida para transformar sua ideia em uma celebração ainda mais especial.
+          </p>
+
+          <div class="anim-load [--i:3] mt-8 flex flex-wrap gap-4">
+            <a href="#pedido"
+               class="inline-flex h-12 items-center rounded-full bg-rosa px-8 text-sm font-semibold text-white transition hover:bg-rosa/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rosa">
+              Fazer Pedido
+            </a>
+            <a href="#catalogo"
+               class="inline-flex h-12 items-center rounded-full border border-choco px-8 text-sm font-semibold text-choco transition hover:bg-choco hover:text-creme focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-choco">
+              Ver catálogo
+            </a>
+          </div>
+
+          <!-- Dados / números -->
+          <ul class="anim-load [--i:4] mt-8 flex justify-between gap-2 sm:justify-start sm:gap-8" aria-label="Sonho Encantado em números">
+            <li class="flex h-[104px] w-[104px] shrink-0 flex-col items-center justify-center rounded-full border border-dashed border-choco text-center text-xs font-semibold leading-4 sm:h-28 sm:w-28">
+              Desde<span class="text-sm leading-6">2015</span>
+            </li>
+            <li class="flex h-[104px] w-[104px] shrink-0 flex-col items-center justify-center rounded-full border border-dashed border-choco px-2 text-center text-xs font-semibold leading-4 sm:h-28 sm:w-28">
+              <span class="text-sm leading-6">+5</span>Categorias no catálogo
+            </li>
+            <li class="flex h-[104px] w-[104px] shrink-0 flex-col items-center justify-center rounded-full border border-dashed border-choco text-center text-xs font-semibold leading-4 sm:h-28 sm:w-28">
+              <span class="text-sm leading-6">+2000</span>Seguidores
+            </li>
+          </ul>
+        </div>
+      </div>
+      </div>
+
+      <!-- Letreiro + pingos de chocolate -->
+      <div class="mt-8" aria-hidden="true">
+        <div class="flex overflow-hidden py-4 text-sm leading-6 text-choco">
+          <!-- Dois grupos idênticos: cada um ocupa no mínimo 100% da largura da tela -->
+          <ul class="flex min-w-full shrink-0 animate-marquee items-center justify-around gap-6 whitespace-nowrap motion-reduce:animate-none">
+            <li>Bolos caseiros</li><li><img src={asset("imgs/decoracao/varinha_choco.webp")} alt="Bolo caseiro" class="h-8 w-8"/></li><li>Bento cake</li><li><img src={asset("imgs/decoracao/varinha_choco.webp")} alt="Bolo caseiro" class="h-8 w-8"/></li><li>Bolo no copo</li><li><img src={asset("imgs/decoracao/varinha_choco.webp")} alt="Bolo caseiro" class="h-8 w-8"/></li><li>Bolo personalizado</li><li><img src={asset("imgs/decoracao/varinha_choco.webp")} alt="Bolo caseiro" class="h-8 w-8"/></li>
+          </ul>
+          <ul class="flex min-w-full shrink-0 animate-marquee items-center justify-around gap-6 whitespace-nowrap motion-reduce:animate-none">
+            <li>Bolos caseiros</li><li><img src={asset("imgs/decoracao/varinha_choco.webp")} alt="Bolo caseiro" class="h-8 w-8"/></li><li>Bento cake</li><li><img src={asset("imgs/decoracao/varinha_choco.webp")} alt="Bolo caseiro" class="h-8 w-8"/></li><li>Bolo no copo</li><li><img src={asset("imgs/decoracao/varinha_choco.webp")} alt="Bolo caseiro" class="h-8 w-8"/></li><li>Bolo personalizado</li><li><img src={asset("imgs/decoracao/varinha_choco.webp")} alt="Bolo caseiro" class="h-8 w-8"/></li>
+          </ul>
+        </div>
+        <div class="drip"></div>
+      </div>
+    </section>
